@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<div class= "container my-5">
+    <div class="row">
+        <div class= "col-sm-3">
+            <div class="list-group">
+                {% for val in title %}
+                    <a href="#" class=" list-group-item list-group-item-action"
+                    aria-current= "true">{{val.product_name}} </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-sm-9">
+            <div class="row">
+                {% for i in product %}
+                        <div class="item">
+                          <div class="block-4 text-center">
+                            <a href="{% url 'product' i.id %}">
+                            <figure class="block-4-image">
+                              <img src="/media/{{i.image}}" alt="Image"  width="200px" class="img-fluid">
+                            </figure>
+                            <div class="block-4-text p-4">
+                              <h3><a href="#" id="namepr{{i.id}}">{{i.product_name}}</a></h3>
+                              <p class="mb-0">{{i.desc|slice:"0:20"}}</p>
+                              <p class="text-primary font-weight-bold" id="pricepr{{i.id}}">{{i.price}}</p>
+              
+                              <span id="divpr{{i.id}}" class="divpr">
+                                <button id="pr{{i.id}}">AddToCart</button>
+                              </span>
+                            </div>
+                        </a>
+                          </div>
+                        </div>
+
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

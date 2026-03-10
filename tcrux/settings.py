@@ -143,3 +143,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # MESSAGE_TAGS = {
 #     messages.ERROR: 'danger',
 #     }
+
+# EMAIL_BACKEND = "Django.core.mail.backends.console.EmailBackend"
+RAZOR_KEY_ID = "rzp_test_IB8LlAf5hZ3zIe"
+RAZOR_KEY_SECRET="G04FZEmZ9EboP2mtmqJ3BjUj"

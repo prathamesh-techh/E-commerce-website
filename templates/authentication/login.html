@@ -18,8 +18,10 @@
       <input type="checkbox" class="form-check-input" id="exampleCheck1">
       <label class="form-check-label" for="exampleCheck1">Check me out</label>
     </div> {% endcomment %}
+
     <button type="submit" class="btn btn-primary">Submit</button>
   </form>
+  <small><a href="{% url 'password_reset' %}">Forgot Password ?</a></small>
   <br>
   <br>
   New User ? <a href="/authentication/signup/"> &nbsp;&nbsp;&nbsp;Signup here</a>

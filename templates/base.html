@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
+    
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mukta:300,400,700"> 
     <link rel="stylesheet" href="{%static 'fonts/icomoon/style.css' %}">
 
@@ -19,7 +20,7 @@
     <link rel="stylesheet" href="{%static 'css/aos.css'%}">
 
     <link rel="stylesheet" href="{%static 'css/style.css'%}">
-    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   </head>
   <body>
   
@@ -43,19 +44,19 @@
 
             <div class="col-12 mb-3 mb-md-0 col-md-4 order-1 order-md-2 text-center">
               <div class="site-logo">
-                <a href="/" class="js-logo-clone">T-CRUX</a>
+                <a href="/" class="js-logo-clone">KShopz</a>
               </div>
             </div>
 
             <div class="col-6 col-md-4 order-3 order-md-3 text-right">
               <div class="site-top-icons">
                 <ul>
-                  <li><a href="/profile"><span class="icon icon-person"></span></a></li>
-                  <li><a href="/wishlist"><span class="icon icon-heart-o"></span></a></li>
+                  <li><a href="/profile/"><span class="icon icon-person"></span></a></li>
+                  <li><a href="#"><span class="icon icon-heart-o"></span></a></li>
                   <li>
                     <a href="/cart" class="site-cart">
                       <span class="icon icon-shopping_cart" id="popcart"></span>
-                      <span class="count" id="cart">2</span>
+                      {% comment %} <span class="count" id="cart">{% if totalitem > 0 %}{{totalitem}}</span> {% endcomment %}
                     </a>
                   </li> 
                   <li class="d-inline-block d-md-none ml-md-0"><a href="#" class="site-menu-toggle js-menu-toggle"><span class="icon-menu"></span></a></li>
@@ -77,12 +78,26 @@
               <a href="/about">About</a>
             
             </li>
-            <li><a href="/shop">Shop</a></li>
+            <li class="has-children">
+              <a href="#">Shop</a>
+              <ul class="dropdown">
+        
+                  <li><a href="{% url 'category'  'Shoe' %}">Shoe</a></li>
+                  <li><a  href="{% url 'category' 'Television' %}">Television</a></ll>
+                  <li><a  href="{% url 'category' 'Watch' %}">Watch</a></li>
+                  <li><a  href="{% url 'category' 'Shirt' %}">Shirt</a><li>
+                  <li><a  href="{% url 'category' 'Pant' %}">Pant</a></li>
+                  <li><a  href="{% url 'category' 'T-Shirt' %}">T-Shirt</a></li>
+                  <li><a  href="{% url 'category' 'Games' %}">Games</a></li>
+                  <li><a  href="{% url 'category' 'LED' %}">LED</a></li>
+
+         </ul>
+       
 
           
             
 
-            <li><a href="#">Orders</a></li>
+            <li><a href="/orders">Orders</a></li>
             <li><a href="/contact">Contact</a></li>
 
             {% if request.user.is_authenticated %}
@@ -91,6 +106,7 @@
               <a href="#">Welcome {{user.username}}</a>
               <ul class="dropdown">
                 <li><a href="/authentication/handlelogout">logout</a></li>
+                <li><a href={%url 'passwordchange' %}>Change Password</a></li>
               </ul>
             </li>
 
@@ -126,17 +142,18 @@
     {% endfor %}
   </div>
      {% block body %}{% endblock body %}
+     
      <!-- FOOTER START  -->
     <div class="container-fluid bg-secondary text-dark mt-5 pt-5">
         <div class="row px-xl-5 pt-5">
             <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
                 <a href="" class="text-decoration-none">
-                    <h1 class="mb-4 display-5 font-weight-semi-bold"><span class="text-primary font-weight-bold px-3 mr-1"></span>Shopper</h1>
+                    <h1 class="mb-4 display-5 font-weight-semi-bold"><span class="text-primary font-weight-bold px-3 mr-1"></span>KShopz</h1>
                 </a>
                 <p>Dolore erat dolor sit lorem vero amet. Sed sit lorem magna, ipsum no sit erat lorem et magna ipsum dolore amet erat.</p>
-                <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>123 Street, New York, USA</p>
-                <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>info@example.com</p>
-                <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>+012 345 67890</p>
+                <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>123 Rupeenagar, Pune, Maharashtra</p>
+                <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>Kshopz@example.com</p>
+                <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>012 345 67890</p>
             </div>
             <div class="col-lg-8 col-md-12">
                 <div class="row">
@@ -183,7 +200,7 @@
         <div class="row border-top border-light mx-xl-5 py-4">
             <div class="col-md-6 px-xl-0">
                 <p class="mb-md-0 text-center text-md-left text-dark">
-                    &copy; <a class="text-dark font-weight-semi-bold" href="#">karan</a>. All Rights Reserved
+                    &copy; <a class="text-dark font-weight-semi-bold" href="#">KShopz</a>. All Rights Reserved
                    
                   
                 </p>
@@ -203,8 +220,10 @@
     <script src="{%static 'js/owl.carousel.min.js'%}"></script>
     <script src="{%static 'js/jquery.magnific-popup.min.js'%}"></script>
     <script src="{%static 'js/aos.js'%}"></script>
+    <script src="{%static 'js/myscript.js' %}"></script>
   
     <script src="{%static 'js/main.js'%}"></script>
+    <script src="{%static 'js/payment.js'%}"></script>
       
     </body>
-  </html>
+      </html>

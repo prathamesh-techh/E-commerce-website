@@ -4,7 +4,7 @@
 <div class="bg-light py-3">
   <div class="container">
     <div class="row">
-      <div class="col-md-12 mb-0"><a href="index.html">Home</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Cart</strong></div>
+      <div class="col-md-12 mb-0"><a href="/">Home</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Cart</strong></div>
     </div>
   </div>
 </div>
@@ -14,6 +14,7 @@
     <div class="row mb-5">
       <form class="col-md-12" method="post">
         <div class="site-blocks-table">
+          
           <table class="table table-bordered">
             <thead>
               <tr>
@@ -26,27 +27,47 @@
               </tr>
             </thead>
             <tbody>
+              {% for item in cart %}
               <tr>
                 <td class="product-thumbnail">
-                  <img src="static/images/cloth_1.jpg" alt="Image" class="img-fluid">
+                  <img src="{{item.product.image.url}}" alt="Image" class="img-fluid">
                 </td>
                 <td class="product-name">
-                  <h2 class="h5 text-black">Top Up T-Shirt</h2>
+                  <h2 class="h5 text-black">{{item.product.product_name}}</h2>
                 </td>
-                <td>$49.00</td>
-                <td>
-                  <div class="input-group mb-3" style="max-width: 120px;">
-                    <div class="input-group-prepend">
-                      <button class="btn btn-outline-primary js-btn-minus" type="button">&minus;</button>
-                    </div>
-                    <input type="text" class="form-control text-center" value="1" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon1">
-                    <div class="input-group-append">
-                      <button class="btn btn-outline-primary js-btn-plus" type="button">&plus;</button>
-                    </div>
-                  </div>
+                <td>Rs.{{item.product.price}}</td>
+                <td> 
+                  <a class="minus-cart btn" pid={{item.product.id}} >&minus;</a>
+                  <span id="quantity">{{item.quantity}}</span> 
+                  <a class="plus-cart btn" pid={{item.product.id}} >&plus;</a>
 
                 </td>
-                <td>$49.00</td>
+                  {% comment %} <div class="input-group mb-3" style="max-width: 120px;">
+                    <div class="input-group-prepend">
+                      <button class="btn btn-outline-primary js-btn-minus" pid={{item.product.id}} type="button">&minus;{{item.quantity}}</button>
+                    </div>
+                    {{item.quantity}}
+                    <input type="text" class="form-control text-center" value="1" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon1">
+                    <div class="input-group-append">
+                      <button class="btn btn-outline-primary js-btn-plus" pid={{item.product.id}}  type="button">&plus;</button> 
+                      <div class="input-group mb-3" style="max-width: 120px;"> {% endcomment %}
+                        {% comment %} <div class="input-group-prepend">
+                          <button class="btn btn-outline-primary js-btn-minus minus-cart" pid={{item.product.id}}type="button">&minus;</button>
+                        </div>
+                        <input type="text" class="form-control text-center" value=" {{item.quantity}}" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon1">
+                        <div class="input-group-append">
+                          <button class=" plus-cart btn btn-outline-primary js-btn-plus"pid={{item.product.id}} type="button">&plus;</button>
+                        </div>
+                      </div> {% endcomment %}
+                      {% comment %} </div> {% endcomment %}
+                    {% comment %} </div> {% endcomment %}
+                    {% comment %} <a href="#" class="remove-cart btn btn-sm btn-secondary "pid={{item.product.id}} >Remove</a> {% endcomment %}
+                    <td>{{value}}</td>
+                    <td><a href="" class="btn btn-primary btn-sm remove-cart" pid={{item.product.id}} >X</a></td> 
+
+                </td>
+                {% endfor %}
+                {% comment %} <td>$49.00</td>
                 <td><a href="#" class="btn btn-primary btn-sm">X</a></td>
               </tr>
 
@@ -71,7 +92,7 @@
 
                 </td>
                 <td>$49.00</td>
-                <td><a href="#" class="btn btn-primary btn-sm">X</a></td>
+                <td><a href="#" class="btn btn-primary btn-sm">X</a></td> {% endcomment %}
               </tr>
             </tbody>
           </table>
@@ -115,7 +136,7 @@
                 <span class="text-black">Subtotal</span>
               </div>
               <div class="col-md-6 text-right">
-                <strong class="text-black">$230.00</strong>
+                <strong class="text-black">Rs.{{amount}}</strong>
               </div>
             </div>
             <div class="row mb-5">
@@ -123,13 +144,13 @@
                 <span class="text-black">Total</span>
               </div>
               <div class="col-md-6 text-right">
-                <strong class="text-black">$230.00</strong>
+                <strong class="text-black">Rs.{{totalamount}}</strong>
               </div>
             </div>
 
             <div class="row">
               <div class="col-md-12">
-                <button class="btn btn-primary btn-lg py-3 btn-block" onclick="window.location='#'">Proceed To Checkout</button>
+                <button class="btn btn-primary btn-lg py-3 btn-block "><a href="{% url 'checkout' %}" class="text-light"> Proceed To Checkout</a></button>
               </div>
             </div>
           </div>
